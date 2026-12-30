@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Himpunan - Matematika Diskrit</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            margin: 0;
+            padding: 25px;
+            color: #26364a;
+            background: #f3f6fc;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        header {
+            background: linear-gradient(120deg, #142d4e, #397fc0);
+            color: white;
+            padding: 45px 30px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(20, 45, 78, 0.2);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 35px;
+        }
+
+        header p {
+            color: #e0edff;
+        }
+
+        .sambutan {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .sambutan h2 {
+            color: #183b63;
+            margin-top: 0;
+        }
+
+        .label {
+            display: inline-block;
+            background: #e8f2ff;
+            color: #245b91;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .grid-materi {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .kartu-materi {
+            background: white;
+            border: 1px solid #e2eaf5;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: left;
+            cursor: pointer;
+            min-height: 145px;
+            transition: 0.25s;
+            color: #26364a;
+        }
+
+        .kartu-materi:hover {
+            transform: translateY(-5px);
+            border-color: #3988d4;
+            box-shadow: 0 10px 25px rgba(41,103,164,0.12);
+        }
+
+        .nomor {
+            display: flex;
+            width: 36px;
+            height: 36px;
+            align-items: center;
+            justify-content: center;
+            background: #245b91;
+            color: white;
+            border-radius: 10px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .kartu-materi strong {
+            display: block;
+            color: #183b63;
+            font-size: 16px;
+        }
+
+        .kartu-materi small {
+            color: #718096;
+        }
+
+        .kartu-materi:last-child {
+            position: relative;
+            grid-column: 1 / -1;
+            overflow: hidden;
+            padding-right: 190px;
+            background: linear-gradient(
+                110deg,
+                #ff3030,
+                #ff7a00,
+                #ffd43b
+        );
+            color: white;
+        }
+
+        .kartu-materi:last-child strong,
+        .kartu-materi:last-child small,
+        .kartu-materi:last-child .nomor {
+            color: white;
+        }
+
+        .materi {
+            display: none;
+            background: white;
+            padding: 30px;
+            margin-top: 20px;
+            border-radius: 17px;
+            box-shadow: 0 8px 25px rgba(31,55,86,0.07);
+            animation: muncul 0.3s ease;
+        }
+
+        .materi:last-of-type {
+            background: linear-gradient(
+            110deg,
+            rgba(255, 122, 0, 0.48),
+            rgba(255, 212, 59, 0.25)
+            rgba(255, 48, 48, 0.72),
+        );
+        }
+
+        @keyframes muncul {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .materi h2 {
+            color: #183b63;
+            border-bottom: 2px solid #4d9be8;
+            padding-bottom: 12px;
+        }
+
+        .materi h3 {
+            color: #245b91;
+            margin-top: 25px;
+        }
+
+        .materi-box {
+            background: #eef6ff;
+            border-left: 5px solid #3988d4;
+            border-radius: 10px;
+            padding: 16px;
+            margin: 15px 0;
+        }
+
+        .rumus {
+            background: #edf2fa;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        details {
+            background: #eef6ff;
+            border-left: 4px solid #3988d4;
+            border-radius: 9px;
+            padding: 13px;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        summary {
+            font-weight: bold;
+            color: #245b91;
+        }
+
+        details p {
+            margin-bottom: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th {
+            background: #1d456f;
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            border: 1px solid #ddd;
+            padding: 12px;
+        }
+
+        .diagram-container {
+            overflow-x: auto;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .diagram {
+            position: relative;
+            width: 400px;
+            height: 230px;
+            border: 2px solid #2c3e50;
+            margin: auto;
+            background: #f8fbff;
+            border-radius: 8px;
+        }
+
+        .lingkaran {
+            position: absolute;
+            width: 170px;
+            height: 150px;
+            border: 2px solid #2980b9;
+            border-radius: 50%;
+            top: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            background: rgba(52,152,219,0.25);
+        }
+
+        .lingkaran-a {
+            left: 55px;
+        }
+
+        .lingkaran-b {
+            left: 175px;
+            border-color: #c0392b;
+            background: rgba(231,76,60,0.25);
+        }
+
+        .label-a {
+            position: absolute;
+            top: 5px;
+            left: 110px;
+            color: #2980b9;
+            font-weight: bold;
+        }
+
+        .label-b {
+            position: absolute;
+            top: 5px;
+            right: 105px;
+            color: #c0392b;
+            font-weight: bold;
+        }
+
+        .label-semesta {
+            position: absolute;
+            top: 5px;
+            left: 10px;
+            font-weight: bold;
+        }
+
+        .luar {
+            position: absolute;
+            bottom: 10px;
+            right: 15px;
+            font-size: 13px;
+        }
+
+        .soal {
+            background: #f4f7fc;
+            border: 1px solid #e5ebf5;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 17px;
+        }
+
+        .soal label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .tombol {
+            border: none;
+            padding: 11px 18px;
+            border-radius: 9px;
+            cursor: pointer;
+            background: #245b91;
+            color: white;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .tombol:hover {
+            background: #397fc0;
+            transform: translateY(-2px);
+        }
+
+        .tombol-kembali {
+            background: #183b63;
+        }
+
+        .tombol-sekunder {
+            background: #e8f2ff;
+            color: #245b91;
+        }
+
+        .bar-atas {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .progres-bungkus {
+            height: 8px;
+            background: #e3eaf4;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 15px 0 20px;
+        }
+
+        .progres-isi {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg,#3988d4,#7a6ce0);
+            transition: 0.3s;
+        }
+
+        .navigasi {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        #hasil {
+            background: #eef6ff;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .video-container video {
+            width: 100%;
+            max-height: 520px;
+            border-radius: 12px;
+            background: black;
+        }
+
+        footer {
+            background: #17395e;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 13px;
+            margin-top: 30px;
+        }
+
+        body.mode-gelap {
+            background: #111d2d;
+            color: #e8eef7;
+        }
+
+        body.mode-gelap .sambutan,
+        body.mode-gelap .materi,
+        body.mode-gelap .kartu-materi {
+            background: #263548;
+            color: #e8eef7;
+            border-color: #3b5069;
+        }
+
+        body.mode-gelap .materi h2,
+        body.mode-gelap .materi h3,
+        body.mode-gelap .sambutan h2,
+        body.mode-gelap .kartu-materi strong {
+            color: #b9dcff;
+        }
+
+        body.mode-gelap .materi-box,
+        body.mode-gelap .soal,
+        body.mode-gelap details,
+        body.mode-gelap .rumus {
+            background: #34465c;
+            color: #e8eef7;
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 12px;
+            }
+
+            header {
+                padding: 30px 20px;
+            }
+
+            header h1 {
+                font-size: 26px;
+            }
+
+            .grid-materi {
+                grid-template-columns: 1fr;
+            }
+
+            .materi {
+                padding: 20px;
+            }
+
+            .diagram {
+                transform: scale(0.85);
+                transform-origin: top center;
+                margin-bottom: -25px;
+            }
+        }
+
+
+        #daftarSoalGame .materi-box {
+            margin-top: 15px;
+            padding: 18px;
+            border-radius: 12px;
+        }
+
+        #daftarSoalGame h3 {
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        #daftarSoalGame label {
+            display: block;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #b8cce5;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #daftarSoalGame label:hover {
+            background-color: #e8f1ff;
+        }
+
+        #daftarSoalGame input[type="radio"] {
+            margin-right: 8px;
+            cursor: pointer;
+        }
+
+        #hasilGame {
+            margin-top: 20px;
+            line-height: 1.7;
+        }
+
+
+        .kartu-materi:last-child {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .maskot-api {
+            position: absolute;
+            right: 35px;
+            top: 35px;
+            font-size: 65px;
+            animation: apiGerak 1.5s infinite ease-in-out;
+        }
+
+        @keyframes apiGerak {
+        0%, 100% {
+            transform: translateY(0) rotate(-5deg);
+        }
+        50% {
+            transform: translateY(-10px) rotate(5deg);
+        }
+        }
+
+        .kartu-game {
+            position: relative;
+            grid-column: 1 / -1;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <header>
+        <h1>Belajar Himpunan</h1>
+        <p id="salam"></p>
+    </header>
+
+    <section id="beranda">
+        <div class="sambutan">
+            <span class="label">MEDIA PEMBELAJARAN • KELOMPOK 3</span>
+            <h2>Selamat Datang di Belajar Himpunan!</h2>
+            <p>
+            
+                Pilih salah satu materi di bawah ini untuk membuka
+                halaman pembelajaran khusus.
+            </p>
+        </div>
+
+        <div class="bar-atas">
+            <strong>10 Halaman Pembelajaran</strong>
+            <button class="tombol tombol-sekunder" onclick="ubahTema()">
+                ☾ Mode Gelap
+            </button>
+        </div>
+
+        <div class="grid-materi" id="daftarMateri"></div>
+    </section>
+
+    <div id="areaMateri" style="display:none;">
+
+        <div class="bar-atas">
+            <button class="tombol tombol-kembali" onclick="kembaliBeranda()">
+                ← Beranda
+            </button>
+            <span id="judulHalaman"></span>
+        </div>
+
+        <div class="progres-bungkus">
+            <div class="progres-isi" id="progres"></div>
+        </div>
+
+        <!-- MATERI 1 -->
+        <section class="materi">
+            <h2>1. Pengantar Himpunan</h2>
+
+            <p>
+                Himpunan adalah kumpulan objek atau benda yang
+                memiliki definisi jelas sehingga dapat ditentukan
+                apakah suatu objek termasuk anggota himpunan
+                atau bukan.
+            </p>
+
+            <h3>Contoh Himpunan</h3>
+            <div class="materi-box">
+                <p>A = {1, 2, 3, 4, 5}</p>
+                <p>B = {a, i, u, e, o}</p>
+                <p>
+                    C = {bilangan genap kurang dari 10}
+                </p>
+            </div>
+
+            <h3>Contoh Bukan Himpunan</h3>
+            <div class="materi-box">
+                <p>Kumpulan makanan yang enak.</p>
+                <p>Kumpulan siswa yang pintar.</p>
+                <p>
+                    Kumpulan tersebut bukan himpunan karena
+                    kata enak dan pintar memiliki penilaian
+                    yang berbeda-beda.
+                </p>
+            </div>
+
+            <h3>Istilah dalam Himpunan</h3>
+            <ul>
+                <li>Anggota himpunan adalah objek yang termasuk dalam himpunan.</li>
+                <li>Notasi ∈ berarti anggota dari.</li>
+                <li>Notasi ∉ berarti bukan anggota dari.</li>
+                <li>Himpunan biasanya dilambangkan dengan huruf kapital.</li>
+            </ul>
+
+            <div class="materi-box">
+                Jika A = {1, 2, 3}, maka 2 ∈ A dan 5 ∉ A.
+            </div>
+        </section>
+
+        <!-- MATERI 2 -->
+        <section class="materi">
+            <h2>2. Representasi Himpunan</h2>
+
+            <p>
+                Representasi himpunan adalah cara untuk
+                menyatakan atau menuliskan anggota suatu
+                himpunan. Terdapat beberapa cara untuk
+                menyatakan himpunan.
+            </p>
+
+            <h3>1. Metode Enumerasi</h3>
+            <p>
+                Menuliskan semua anggota himpunan di dalam
+                tanda kurung kurawal.
+            </p>
+            <div class="materi-box">
+                A = {2, 4, 6, 8}
+            </div>
+
+            <h3>2. Metode Deskripsi</h3>
+            <p>
+                Menyatakan himpunan dengan menjelaskan
+                sifat atau ciri-ciri anggotanya.
+            </p>
+            <div class="materi-box">
+                A adalah himpunan bilangan genap positif
+                kurang dari 10.
+            </div>
+
+            <h3>3. Notasi Pembentuk Himpunan</h3>
+            <p>
+                Menuliskan himpunan dengan menggunakan
+                sifat yang dimiliki oleh anggotanya.
+            </p>
+            <div class="materi-box">
+                A = {x | x bilangan genap positif dan x kurang dari 10}
+            </div>
+
+            <h3>Perbandingan Representasi Himpunan</h3>
+            <table>
+                <tr>
+                    <th>Metode</th>
+                    <th>Contoh</th>
+                </tr>
+                <tr>
+                    <td>Enumerasi</td>
+                    <td>A = {2, 4, 6, 8}</td>
+                </tr>
+                <tr>
+                    <td>Deskripsi</td>
+                    <td>Bilangan genap positif kurang dari 10</td>
+                </tr>
+                <tr>
+                    <td>Notasi Pembentuk</td>
+                    <td>A = {x | x bilangan genap positif dan x kurang dari 10}</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- MATERI 3 -->
+        <section class="materi">
+            <h2>3. Kardinalitas Himpunan</h2>
+
+            <p>
+                Kardinalitas himpunan adalah bilangan yang
+                menyatakan banyaknya anggota dalam suatu
+                himpunan. Kardinalitas dinotasikan dengan n(A).
+            </p>
+
+            <h3>Contoh 1</h3>
+            <div class="materi-box">
+                A = {1, 4, 7}
+                <br>
+                Banyak anggota A adalah 3.
+                <br>
+                <strong>n(A) = 3</strong>
+            </div>
+
+            <h3>Contoh 2</h3>
+            <div class="materi-box">
+                B = {3, 5, 7, 9}
+                <br>
+                Banyak anggota B adalah 4.
+                <br>
+                <strong>n(B) = 4</strong>
+            </div>
+
+            <h3>Contoh 3</h3>
+            <p>
+                Himpunan C adalah kumpulan huruf yang terdapat
+                pada kata MATEMATIKA.
+            </p>
+            <div class="materi-box">
+                C = {M, A, T, E, I, K}
+                <br>
+                <strong>n(C) = 6</strong>
+                <p>Huruf yang sama hanya dihitung satu kali.</p>
+            </div>
+        </section>
+
+        <!-- MATERI 4 -->
+        <section class="materi">
+            <h2>4. Jenis-Jenis Himpunan</h2>
+
+            <details>
+                <summary>Himpunan Kosong</summary>
+                <p>
+                    Himpunan yang tidak memiliki anggota.
+                    Dilambangkan dengan ∅ atau {}.
+                </p>
+                <p>Contoh: A = {bilangan asli kurang dari 1}.</p>
+            </details>
+
+            <details>
+                <summary>Himpunan Terbatas</summary>
+                <p>
+                    Himpunan yang memiliki jumlah anggota
+                    tertentu dan dapat dihitung.
+                </p>
+                <p>Contoh: A = {1, 2, 3, 4, 5}.</p>
+            </details>
+
+            <details>
+                <summary>Himpunan Tak Terbatas</summary>
+                <p>
+                    Himpunan yang memiliki anggota tidak terbatas.
+                </p>
+                <p>Contoh: A = {1, 2, 3, 4, 5, ...}.</p>
+            </details>
+
+            <details>
+                <summary>Himpunan Semesta</summary>
+                <p>
+                    Himpunan yang memuat seluruh objek yang
+                    sedang dibicarakan. Dilambangkan dengan S atau U.
+                </p>
+                <p>Contoh: S = {1, 2, 3, 4, 5, 6}.</p>
+            </details>
+
+            <details>
+                <summary>Himpunan Bagian (Subset)</summary>
+                <p>
+                    Himpunan yang seluruh anggotanya merupakan
+                    anggota dari himpunan lain.
+                </p>
+                <p>A = {1, 2} dan B = {1, 2, 3, 4}.</p>
+                <p>A ⊂ B.</p>
+            </details>
+        </section>
+
+        <!-- MATERI 5 -->
+        <section class="materi">
+            <h2>5. Operasi pada Himpunan</h2>
+
+            <p>
+                Operasi himpunan merupakan cara untuk mengolah
+                dua himpunan atau lebih sehingga menghasilkan
+                himpunan baru.
+            </p>
+
+            <div class="materi-box">
+                <strong>Diketahui:</strong>
+                <p>A = {1, 2, 3, 4}</p>
+                <p>B = {3, 4, 5, 6}</p>
+            </div>
+
+            <details>
+                <summary>Gabungan (A ∪ B)</summary>
+                <p>
+                    Gabungan adalah operasi untuk menggabungkan
+                    seluruh anggota himpunan A dan B tanpa
+                    menuliskan anggota yang sama dua kali.
+                </p>
+                <strong>A ∪ B = {1, 2, 3, 4, 5, 6}</strong>
+            </details>
+
+            <details>
+                <summary>Irisan (A ∩ B)</summary>
+                <p>
+                    Irisan adalah anggota yang dimiliki bersama
+                    oleh himpunan A dan B.
+                </p>
+                <strong>A ∩ B = {3, 4}</strong>
+            </details>
+
+            <details>
+                <summary>Selisih (A - B) dan (B - A)</summary>
+                <p>
+                    Selisih adalah anggota yang terdapat pada
+                    himpunan pertama tetapi tidak terdapat
+                    pada himpunan kedua.
+                </p>
+                <strong>
+                    A - B = {1, 2} (anggota A saja, setelah 3 dan 4 dibuang karena ada di B) <br>
+                    B - A = {5, 6} (anggota B saja, setelah 3 dan 4 dibuang karena ada di A) <br>
+                </strong>
+            </details>
+
+            <details>
+                <summary>Komplemen (B')</summary>
+                <p>
+                    Komplemen adalah anggota himpunan semesta
+                    yang tidak termasuk dalam himpunan B.
+                </p>
+                <strong>
+                    Jika S = {1, 2, 3, 4, 5, 6, 7, 8},
+                    maka A' = {1, 2, 3, 4}.
+                </strong>
+            </details>
+        </section>
+
+        <!-- MATERI 6 -->
+        <section class="materi">
+            <h2>6. Himpunan Kuasa</h2>
+
+            <p>
+                Himpunan kuasa (Power Set) adalah himpunan
+                yang seluruh anggotanya merupakan semua
+                himpunan bagian dari suatu himpunan.
+            </p>
+
+            <p>Himpunan kuasa dilambangkan dengan P(A).</p>
+
+            <h3>Contoh</h3>
+            <div class="materi-box">
+                <strong>Diketahui A = {4, 5, 6}</strong>
+                <p>Himpunan bagian yang memiliki 0 anggota: ∅</p>
+                <p>Himpunan bagian yang memiliki 1 anggota: {4}, {5}, {6}</p>
+                <p>Himpunan bagian yang memiliki 2 anggota: {4, 5}, {4, 6}, {5, 6}</p>
+                <p>Himpunan bagian yang memiliki 3 anggota: {4, 5, 6}</p>
+            </div>
+
+            <h3>Himpunan Kuasa A</h3>
+            <div class="materi-box">
+                P(A) = {∅, {4}, {5}, {6}, {4, 5},
+                {4, 6}, {5, 6}, {4, 5, 6}}
+                <p>Jumlah seluruh anggota himpunan kuasa adalah 8.</p>
+            </div>
+
+            <h3>Rumus Himpunan Kuasa</h3>
+            <div class="rumus">
+                n(P(A)) = 2<sup>n(A)</sup>
+            </div>
+
+            <p>
+                Karena n(A) = 3, maka 2³ = 8 anggota.
+            </p>
+        </section>
+
+        <!-- MATERI 7 -->
+        <section class="materi">
+            <h2>7. Diagram Venn</h2>
+
+            <p>
+                Diagram Venn merupakan bentuk penyajian
+                himpunan menggunakan gambar. Diagram ini
+                membantu menunjukkan hubungan antara dua
+                himpunan atau lebih.
+            </p>
+
+            <h3>Contoh Diagram Venn</h3>
+
+            <div class="materi-box">
+                <p>S = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}</p>
+                <p>A = {1, 3, 5, 7, 10}</p>
+                <p>B = {1, 2, 4, 5, 8}</p>
+            </div>
+
+            <div class="diagram-container">
+                <div class="diagram">
+                    <span class="label-semesta">S</span>
+                    <span class="label-a">A</span>
+                    <span class="label-b">B</span>
+                    <div class="lingkaran lingkaran-a">3, 7, 10</div>
+                    <div class="lingkaran lingkaran-b">2, 4, 8</div>
+                    <span style="position:absolute;top:100px;left:180px;font-weight:bold;color:#8e2727;">
+                        1, 5
+                    </span>
+                    <span class="luar">6, 9</span>
+                </div>
+            </div>
+
+            <div class="materi-box">
+                <strong>Penjelasan:</strong>
+                <p>
+                    Angka 1 dan 5 merupakan anggota yang dimiliki
+                    bersama oleh A dan B. Angka 3, 7, dan 10 hanya
+                    terdapat pada A, sedangkan 2, 4, dan 8 hanya
+                    terdapat pada B. Angka 6 dan 9 berada di luar
+                    kedua himpunan tetapi masih termasuk anggota S.
+                </p>
+            </div>
+        </section>
+
+        <!-- MATERI 8 -->
+        <section class="materi">
+            <h2>8. Contoh Soal Cerita Diagram Venn</h2>
+
+            <h3>Contoh Soal 1: Jumlah Seluruh Siswa</h3>
+            <div class="materi-box">
+                Di suatu kelas terdapat 20 anak yang suka Basket,
+                31 anak yang suka Voli, dan 15 anak yang suka
+                keduanya. Berapa jumlah seluruh siswa tersebut?
+            </div>
+
+            <p><strong>Diketahui:</strong></p>
+            <ul>
+                <li>Basket = 20 anak</li>
+                <li>Voli = 31 anak</li>
+                <li>Suka keduanya = 15 anak</li>
+            </ul>
+
+            <p><strong>Penyelesaian:</strong></p>
+            <p>Basket saja = 20 - 15 = 5 anak.</p>
+            <p>Voli saja = 31 - 15 = 16 anak.</p>
+
+            <div class="rumus">
+                Jumlah seluruh siswa = 5 + 15 + 16
+                <br>
+                = 36 anak
+            </div>
+
+            <div class="materi-box">
+                <strong>Jawaban: 36 siswa.</strong>
+            </div>
+
+            <h3>Contoh Soal 2: Jumlah Seluruh Siswa</h3>
+            <div class="materi-box">
+                Di suatu kelas ada 30 anak suka Basket,
+                25 anak suka Voli. Satu anak tidak suka
+                keduanya. Dan 10 anak suka keduanya.
+                Berapa jumlah seluruh siswa tersebut?
+            </div>
+
+            <p><strong>Diketahui:</strong></p>
+            <ul>
+                <li>Basket = 30 anak</li>
+                <li>Voli = 25 anak</li>
+                <li>Keduanya = 10 anak</li>
+                <li>Tidak suka keduanya = 1 anak</li>
+            </ul>
+
+            <p><strong>Penyelesaian:</strong></p>
+            <p>Basket saja = 30 - 10 = 20 anak.</p>
+            <p>Voli saja = 25 - 10 = 15 anak.</p>
+
+            <div class="rumus">
+                Jumlah seluruh siswa = 20 + 10 + 15 + 1
+                <br>
+                = 46 anak
+            </div>
+
+            <div class="materi-box">
+                <strong>Jawaban: 46 siswa.</strong>
+            </div>
+
+            <h3>Contoh Soal 3: Siswa yang Suka Voli Saja</h3>
+            <div class="materi-box">
+                Siswa kelas 7A berjumlah 36 orang. Lima anak
+                tidak suka Voli dan Basket. Sebanyak 25 anak
+                suka Basket dan 10 anak suka keduanya.
+                Berapa siswa yang suka Voli saja?
+            </div>
+
+            <p><strong>Penyelesaian:</strong></p>
+            <p>Basket saja = 25 - 10 = 15 anak.</p>
+            <p>Voli saja = 36 - (15 + 10 + 5)</p>
+
+            <div class="rumus">
+                Voli saja = 36 - 30
+                <br>
+                = 6 anak
+            </div>
+
+            <div class="materi-box">
+                <strong>Jawaban: 6 siswa.</strong>
+            </div>
+
+            <h3>Contoh Soal 4: Siswa yang Suka Basket Saja</h3>
+            <div class="materi-box">
+                Siswa kelas 7B berjumlah 40 orang. Sepuluh anak
+                tidak suka Sepak Bola dan Basket. Dua puluh anak
+                suka Sepak Bola, dan 15 anak suka keduanya.
+                Berapa siswa yang suka Basket saja?
+            </div>
+
+            <p><strong>Penyelesaian:</strong></p>
+            <p>Sepak Bola saja = 20 - 15 = 5 anak.</p>
+            <p>Basket saja = 40 - (10 + 5 + 15)</p>
+
+            <div class="rumus">
+                Basket saja = 40 - 30
+                <br>
+                = 10 anak
+            </div>
+
+            <div class="materi-box">
+                <strong>Jawaban: 10 siswa.</strong>
+            </div>
+        </section>
+
+        <section class="materi">
+            <h2>9. Latihan Soal Himpunan</h2>
+
+            <p>
+                Kerjakan soal berikut untuk menguji pemahaman
+                tentang materi himpunan. Pilih satu jawaban
+                yang benar, kemudian klik Periksa Jawaban.
+            </p>
+
+            <form id="formSoal">
+
+                <div class="soal">
+                    <p><strong>1. Pengertian Himpunan</strong></p>
+                    <p>
+                        Apa yang dimaksud dengan himpunan?
+                    </p>
+                    <label>
+                        <input type="radio" name="soal1" value="a">
+                        Kumpulan objek yang anggotanya tidak jelas
+                    </label>
+                    <label>
+                        <input type="radio" name="soal1" value="b">
+                        Kumpulan objek yang memiliki definisi jelas
+                    </label>
+                    <label>
+                        <input type="radio" name="soal1" value="c">
+                        Kumpulan objek yang dipilih secara acak
+                    </label>
+                </div>
+
+                <div class="soal">
+                    <p><strong>2. Menghitung Jumlah Seluruh Siswa</strong></p>
+                    <p>
+                        Di suatu kelas terdapat 30 anak yang suka Basket
+                        dan 25 anak yang suka Voli. Sebanyak 10 anak
+                        menyukai keduanya, sedangkan 1 anak tidak
+                        menyukai Basket maupun Voli. Berapakah jumlah
+                        seluruh siswa?
+                    </p>
+                    <label>
+                        <input type="radio" name="soal2" value="a">
+                        45 siswa
+                    </label>
+                    <label>
+                        <input type="radio" name="soal2" value="b">
+                        46 siswa
+                    </label>
+                    <label>
+                        <input type="radio" name="soal2" value="c">
+                        47 siswa
+                    </label>
+                </div>
+
+                <div class="soal">
+                    <p><strong>3. Menghitung Siswa yang Suka Voli Saja</strong></p>
+                    <p>
+                        Dalam suatu kelas terdapat 36 siswa. Sebanyak
+                        25 siswa suka Basket, 10 siswa suka Basket
+                        dan Voli sekaligus, sedangkan 5 siswa tidak
+                        menyukai keduanya. Berapakah jumlah siswa
+                        yang hanya suka Voli?
+                    </p>
+                    <label>
+                        <input type="radio" name="soal3" value="a">
+                        5 siswa
+                    </label>
+                    <label>
+                        <input type="radio" name="soal3" value="b">
+                        6 siswa
+                    </label>
+                    <label>
+                        <input type="radio" name="soal3" value="c">
+                        7 siswa
+                    </label>
+                </div>
+
+                <div class="soal">
+                    <p><strong>4. Menghitung Siswa yang Suka Basket Saja</strong></p>
+                    <p>
+                        Siswa kelas 7B berjumlah 40 orang. Sebanyak
+                        10 anak tidak menyukai Sepak Bola maupun Basket.
+                        Terdapat 20 anak yang suka Sepak Bola dan
+                        15 anak yang menyukai keduanya. Berapakah
+                        jumlah siswa yang hanya suka Basket?
+                    </p>
+                    <label>
+                        <input type="radio" name="soal4" value="a">
+                        10 siswa
+                    </label>
+                    <label>
+                        <input type="radio" name="soal4" value="b">
+                        15 siswa
+                    </label>
+                    <label>
+                        <input type="radio" name="soal4" value="c">
+                        20 siswa
+                    </label>
+                </div>
+
+                <div class="soal">
+                    <p><strong>5. Menghitung Siswa yang Hanya Suka Matematika</strong></p>
+                    <p>
+                        Dalam sebuah kelas terdapat 30 siswa. Sebanyak
+                        18 siswa menyukai Matematika, 15 siswa menyukai IPA,
+                        dan 8 siswa menyukai keduanya. Berapakah jumlah
+                        siswa yang hanya menyukai Matematika?
+                    </p>
+                    <label>
+                        <input type="radio" name="soal5" value="a">
+                        8 siswa
+                    </label>
+                    <label>
+                        <input type="radio" name="soal5" value="b">
+                        10 siswa
+                    </label>
+                    <label>
+                        <input type="radio" name="soal5" value="c">
+                        18 siswa
+                    </label>
+                </div>
+
+                <button type="button" class="tombol" onclick="periksaJawaban()">
+                    Periksa Jawaban
+                </button>
+
+                <button type="reset" class="tombol tombol-sekunder" onclick="hapusHasil()">
+                    Ulangi
+                </button>
+            </form>
+
+            <div id="hasil" style="display:none;"></div>
+        </section>
+
+        <!-- MATERI 10 -->
+        <section class="materi">
+            <h2>10. Video Pembelajaran Himpunan</h2>
+
+            <p>
+                Tonton video berikut untuk membantu memahami
+                materi Matematika Diskrit tentang Himpunan.<br>
+                Terdapat 2 link yang bisa sobat tonton.
+            </p>
+
+            <div class="video-container">
+                <a href="https://youtu.be/McGZ2JwRESk?si=aogXwqBgcS8J6xxl" target="_blank">
+                    https://youtu.be/McGZ2JwRESk?si=aogXwqBgcS8J6xxl
+                </a><br>
+                <a href="https://youtu.be/qFGU4joTvaY?si=hVBKJnaqZng5dp51" target="blank">
+                    https://youtu.be/qFGU4joTvaY?si=hVBKJnaqZng5dp51
+                </a>
+            </div>
+
+            <p style="text-align:center;">
+                Video Pembelajaran Matematika Diskrit - Himpunan
+            </p>
+        </section>
+
+        <!-- MATERI 11 -->
+        <section class="materi" style="background: linear-gradient(110deg, rgba(255,122,0,0.48), rgba(255,212,59,0.25), rgba(255,48,48,0.72));">
+            <h2>GAME INTERAKTIF HIMPUNAN</h2>
+
+            <p>
+                Yuk, uji pemahaman kamu melalui permainan
+                interaktif tentang materi himpunan!
+            </p>
+
+            <div class="materi-box">
+                <h3 id="judulTopikGame">Operasi Himpunan</h3>
+                <p id="keteranganTopikGame">
+                    Jawablah 6 pertanyaan berikut dengan benar.
+                </p>
+            </div>
+
+            <div id="daftarSoalGame"></div>
+
+            <button type="button" class="tombol"
+                onclick="periksaGame()">
+                Periksa Jawaban
+            </button>
+
+            <button type="button" class="tombol tombol-sekunder"
+                onclick="ulangiGame()">
+                Topik Berikutnya
+            </button>
+
+            <div id="hasilGame" style="display:none;"></div>
+        </section>
+
+        <div class="navigasi">
+            <button class="tombol tombol-sekunder" id="sebelumnya" onclick="materiSebelumnya()">
+                ← Sebelumnya
+            </button>
+
+            <span id="posisiMateri"></span>
+
+            <button class="tombol" id="berikutnya" onclick="materiBerikutnya()">
+                Berikutnya →
+            </button>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Website Pembelajaran Matdis Kelas 1 TRPL C</p>
+        <p>Nama anggota : <br>
+            1. Azalia                 (10626063) <br>
+            2. Zholla Zezky Arestya   (10626089) <br>
+            3. Muhamad Fahry Husyaini (10626076) <br>
+        </p>
+    </footer>
+
+</div>
+
+<script>
+
+    let jam = new Date().getHours();
+    let salam = "Selamat malam sobat!";
+
+    if (jam >= 4 && jam < 11) {
+        salam = "Selamat pagi! Selamat belajar yaa.";
+    } else if (jam >= 11 && jam < 15) {
+        salam = "Selamat siang! Tetap semangat terus.";
+    } else if (jam >= 15 && jam < 18) {
+        salam = "Selamat sore! Belajar yang giat.";
+    }
+
+    document.getElementById("salam").textContent = salam;
+
+    let daftarJudul = [
+        "Pengantar Himpunan",
+        "Representasi Himpunan",
+        "Kardinalitas Himpunan",
+        "Jenis-Jenis Himpunan",
+        "Operasi pada Himpunan",
+        "Himpunan Kuasa",
+        "Diagram Venn",
+        "Contoh Soal Cerita Diagram Venn",
+        "Latihan Soal Himpunan",
+        "Video Pembelajaran Himpunan",
+        "GAME INTERAKTIF HIMPUNAN"
+    ];
+
+    let daftarDeskripsi = [
+        "Mengenal pengertian, anggota, dan contoh himpunan.",
+        "Mempelajari cara menyatakan atau menuliskan himpunan.",
+        "Menentukan banyaknya anggota dalam suatu himpunan.",
+        "Mengenal berbagai jenis himpunan dan ciri-cirinya.",
+        "Memahami gabungan, irisan, selisih, dan komplemen.",
+        "Mempelajari semua himpunan bagian dari suatu himpunan.",
+        "Melihat hubungan himpunan melalui sebuah diagram.",
+        "Mempelajari contoh penyelesaian soal cerita.",
+        "Uji pemahaman melalui lima soal latihan interaktif.",
+        "Tonton video untuk membantu memahami materi.",
+        "Uji pemahaman melalui permainan interaktif tentang himpunan."
+    ];
+
+    let daftar = document.getElementById("daftarMateri");
+
+    daftarJudul.forEach(function(judul, index) {
+        let kartu = document.createElement("button");
+
+        kartu.className = "kartu-materi";
+        kartu.type = "button";
+
+        kartu.innerHTML =
+            '<span class="nomor">' + (index + 1) + '</span>' +
+            '<strong>' + judul + '</strong>' +
+            '<small>' + daftarDeskripsi[index] + '</small>';
+
+        kartu.onclick = function() {
+            bukaMateri(index);
+        };
+
+        if (index === 10) {
+            kartu.innerHTML += '<span class="maskot-api">🔥</span>';
+        }
+
+        daftar.appendChild(kartu);
+    });
+
+    let semuaMateri = document.querySelectorAll(".materi");
+    let halamanAktif = 0;
+
+    function bukaMateri(index) {
+        if (index < 0 || index >= semuaMateri.length) {
+            return;
+        }
+
+        halamanAktif = index;
+
+        document.getElementById("beranda").style.display = "none";
+        document.getElementById("areaMateri").style.display = "block";
+
+        semuaMateri.forEach(function(materi, i) {
+            materi.style.display = i === index ? "block" : "none";
+        });
+
+        document.getElementById("judulHalaman").textContent =
+            daftarJudul[index];
+
+        document.getElementById("posisiMateri").textContent =
+            "Materi " + (index + 1) + " dari " + semuaMateri.length;
+
+        document.getElementById("progres").style.width =
+            ((index + 1) / semuaMateri.length * 100) + "%";
+
+        document.getElementById("sebelumnya").disabled = index === 0;
+
+        document.getElementById("berikutnya").textContent =
+            index === semuaMateri.length - 1
+                ? "Kembali ke Beranda"
+                : "Berikutnya →";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+    function kembaliBeranda() {
+        document.getElementById("areaMateri").style.display = "none";
+        document.getElementById("beranda").style.display = "block";
+
+        semuaMateri.forEach(function(materi) {
+            materi.style.display = "none";
+        });
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+
+    // MATERI SEBELUMNYA
+
+    function materiSebelumnya() {
+        if (halamanAktif > 0) {
+            bukaMateri(halamanAktif - 1);
+        }
+    }
+
+
+    // MATERI BERIKUTNYA
+
+    function materiBerikutnya() {
+        if (halamanAktif < semuaMateri.length - 1) {
+            bukaMateri(halamanAktif + 1);
+        } else {
+            kembaliBeranda();
+        }
+    }
+
+
+    // MODE GELAP DAN TERANG
+
+    function ubahTema() {
+        document.body.classList.toggle("mode-gelap");
+
+        let tombol = document.querySelector("#beranda .bar-atas button");
+
+        if (document.body.classList.contains("mode-gelap")) {
+            tombol.textContent = "☀ Mode Terang";
+        } else {
+            tombol.textContent = "☾ Mode Gelap";
+        }
+    }
+
+
+    // MEMERIKSA JAWABAN LATIHAN
+
+    function periksaJawaban() {
+        let kunci = {
+            soal1: "b",
+            soal2: "b",
+            soal3: "b",
+            soal4: "a",
+            soal5: "b"
+        };
+
+        let benar = 0;
+        let jumlahSoal = 5;
+
+        for (let soal in kunci) {
+            let jawaban = document.querySelector(
+                'input[name="' + soal + '"]:checked'
+            );
+
+            if (jawaban && jawaban.value === kunci[soal]) {
+                benar++;
+            }
+        }
+
+        let nilai = (benar / jumlahSoal) * 100;
+        let pesan = "";
+
+        if (benar === 5) {
+            pesan = "Hebat! Semua jawaban kamu benar. YEAYYY";
+        } else if (benar >= 3) {
+            pesan = "Bagus! Tetap semangat belajar.";
+        } else {
+            pesan = "Ayo pelajari kembali materi Himpunan.";
+        }
+
+        let hasil = document.getElementById("hasil");
+
+        hasil.style.display = "block";
+        hasil.innerHTML =
+            "Jawaban benar: " + benar + " dari " + jumlahSoal +
+            "<br>Nilai kamu: " + nilai +
+            "<br>" + pesan;
+    }
+
+
+    // MENGULANGI LATIHAN
+
+    function hapusHasil() {
+        document.getElementById("hasil").style.display = "none";
+        document.getElementById("hasil").innerHTML = "";
+    }
+
+    let topikGameAktif = 0;
+
+    let dataGame = [
+        {
+            judul: "Operasi Himpunan",
+            soal: [
+                {
+                    tanya: "Jika A = {1, 2, 3} dan B = {3, 4}, maka A ∪ B adalah ...",
+                    pilihan: ["{3}", "{1, 2, 3, 4}", "{1, 2}", "{3, 4}"],
+                    benar: 1
+                },
+                {
+                    tanya: "Jika A = {1, 2, 3} dan B = {3, 4}, maka A ∩ B adalah ...",
+                    pilihan: ["{1, 2}", "{3}", "{1, 2, 3, 4}", "{4}"],
+                    benar: 1
+                },
+                {
+                    tanya: "Jika A = {1, 2, 3} dan B = {3, 4}, maka A - B adalah ...",
+                    pilihan: ["{1, 2}", "{3}", "{4}", "{1, 2, 3, 4}"],
+                    benar: 0
+                },
+                {
+                    tanya: "Diketahui S = {1, 2, 3, 4, 5} dan A = {1, 2}. Komplemen A adalah ...",
+                    pilihan: ["{1, 2}", "{2, 3}", "{3, 4, 5}", "{1, 2, 3, 4, 5}"],
+                    benar: 2
+                },
+                {
+                    tanya: "Jika A = {a, b}, maka A ∪ A adalah ...",
+                    pilihan: ["{a}", "{b}", "{a, b}", "∅"],
+                    benar: 2
+                },
+                {
+                    tanya: "Hasil irisan himpunan A dengan himpunan kosong adalah ...",
+                    pilihan: ["A", "Himpunan kosong", "Himpunan semesta", "Himpunan bagian"],
+                    benar: 1
+                }
+            ]
+        },
+
+        {
+            judul: "Jenis-Jenis Himpunan",
+            soal: [
+                {
+                    tanya: "Himpunan yang tidak memiliki anggota disebut ...",
+                    pilihan: ["Himpunan semesta", "Himpunan kosong", "Himpunan bagian", "Himpunan universal"],
+                    benar: 1
+                },
+                {
+                    tanya: "Himpunan yang hanya memiliki satu anggota disebut ...",
+                    pilihan: ["Himpunan kosong", "Himpunan tak hingga", "Himpunan tunggal", "Himpunan semesta"],
+                    benar: 2
+                },
+                {
+                    tanya: "Himpunan bilangan asli termasuk jenis himpunan ...",
+                    pilihan: ["Kosong", "Tunggal", "Tak hingga", "Berhingga"],
+                    benar: 2
+                },
+                {
+                    tanya: "Dua himpunan yang memiliki anggota sama disebut ...",
+                    pilihan: ["Himpunan kosong", "Himpunan sama", "Himpunan lepas", "Himpunan semesta"],
+                    benar: 1
+                },
+                {
+                    tanya: "Dua himpunan yang tidak memiliki anggota persekutuan disebut ...",
+                    pilihan: ["Himpunan sama", "Himpunan bagian", "Himpunan lepas", "Himpunan kuasa"],
+                    benar: 2
+                },
+                {
+                    tanya: "Himpunan yang memuat seluruh objek yang sedang dibahas disebut ...",
+                    pilihan: ["Himpunan kosong", "Himpunan semesta", "Himpunan tunggal", "Himpunan bagian"],
+                    benar: 1
+                }
+            ]
+        },
+
+        {
+            judul: "Kardinalitas Himpunan",
+            soal: [
+                {
+                    tanya: "Kardinalitas suatu himpunan adalah ...",
+                    pilihan: ["Jumlah anggota himpunan", "Nama anggota himpunan", "Gabungan dua himpunan", "Irisan dua himpunan"],
+                    benar: 0
+                },
+                {
+                    tanya: "Jika A = {1, 2, 3}, maka n(A) adalah ...",
+                    pilihan: ["1", "2", "3", "4"],
+                    benar: 2
+                },
+                {
+                    tanya: "Jika B = {a, b, c, d}, maka kardinalitas B adalah ...",
+                    pilihan: ["2", "3", "4", "5"],
+                    benar: 2
+                },
+                {
+                    tanya: "Jika A = {1, 2, 3}, banyak anggota himpunan kuasa A adalah ...",
+                    pilihan: ["3", "6", "8", "9"],
+                    benar: 2
+                },
+                {
+                    tanya: "Kardinalitas himpunan kosong adalah ...",
+                    pilihan: ["0", "1", "2", "Tak hingga"],
+                    benar: 0
+                },
+                {
+                    tanya: "Jika C = {1, 1, 2, 3}, maka n(C) adalah ...",
+                    pilihan: ["2", "3", "4", "5"],
+                    benar: 1
+                }
+            ]
+        },
+
+        {
+            judul: "Pengertian dan Anggota Himpunan",
+            soal: [
+                {
+                    tanya: "Himpunan adalah kumpulan objek yang ...",
+                    pilihan: ["Tidak jelas anggotanya", "Jelas anggotanya", "Selalu berjumlah banyak", "Tidak memiliki anggota"],
+                    benar: 1
+                },
+                {
+                    tanya: "Objek yang terdapat dalam suatu himpunan disebut ...",
+                    pilihan: ["Kardinalitas", "Anggota himpunan", "Himpunan kosong", "Himpunan semesta"],
+                    benar: 1
+                },
+                {
+                    tanya: "Simbol ∈ memiliki arti ...",
+                    pilihan: ["Bukan anggota", "Sama dengan", "Merupakan anggota", "Lebih besar"],
+                    benar: 2
+                },
+                {
+                    tanya: "Jika A = {1, 2, 3}, pernyataan yang benar adalah ...",
+                    pilihan: ["4 ∈ A", "2 ∈ A", "5 ∈ A", "6 ∈ A"],
+                    benar: 1
+                },
+                {
+                    tanya: "Berikut yang merupakan contoh himpunan adalah ...",
+                    pilihan: ["Kumpulan makanan enak", "Kumpulan siswa yang rajin", "Kumpulan bilangan genap kurang dari 10", "Kumpulan film bagus"],
+                    benar: 2
+                },
+                {
+                    tanya: "Jika B = {a, i, u, e, o}, maka huruf b adalah ...",
+                    pilihan: ["Anggota B", "Bukan anggota B", "Himpunan kosong", "Himpunan semesta"],
+                    benar: 1
+                }
+            ]
+        }
+    ];
+
+
+    // MENAMPILKAN SOAL GAME
+
+        function tampilkanTopikGame() {
+        let topik = dataGame[topikGameAktif];
+
+        document.getElementById("judulTopikGame").textContent =
+            topik.judul;
+
+        document.getElementById("keteranganTopikGame").textContent =
+            "Jawablah 6 pertanyaan berikut dengan benar.";
+
+        let tempatSoal = document.getElementById("daftarSoalGame");
+
+        tempatSoal.innerHTML = "";
+
+        topik.soal.forEach(function(soal, index) {
+            let bagianSoal = `
+                <div class="materi-box">
+                    <h3>${index + 1}. ${soal.tanya}</h3>
+
+                    ${soal.pilihan.map(function(pilihan, pilihanIndex) {
+                        return `
+                            <label style="display:block; margin:10px 0;">
+                                <input
+                                    type="radio"
+                                    name="gameSoal${index}"
+                                    value="${pilihanIndex}">
+                                ${String.fromCharCode(65 + pilihanIndex)}. ${pilihan}
+                            </label>
+                        `;
+                    }).join("")}
+                </div>
+            `;
+
+            tempatSoal.innerHTML += bagianSoal;
+        });
+
+        document.getElementById("hasilGame").style.display = "none";
+
+        let tombolBerikutnya = document.querySelector(
+            "#hasilGame"
+        ).parentElement.querySelector(".tombol-sekunder");
+
+        tombolBerikutnya.textContent =
+            topikGameAktif === dataGame.length - 1
+                ? "Ulangi dari Awal"
+                : "Topik Berikutnya";
+    }
+
+
+    // MEMERIKSA JAWABAN GAME
+
+    function periksaGame() {
+        let topik = dataGame[topikGameAktif];
+        let benar = 0;
+
+        for (let i = 0; i < topik.soal.length; i++) {
+            let jawaban = document.querySelector(
+            'input[name="gameSoal' + i + '"]:checked'
+            );
+
+            if (!jawaban) {
+                alert("Jawab semua soal terlebih dahulu ya!");
+                return;
+            }
+
+            if (Number(jawaban.value) === topik.soal[i].benar) {
+                benar++;
+            }
+        }
+
+        let nilai = Math.round((benar / 6) * 100);
+
+        let hasil = document.getElementById("hasilGame");
+
+        hasil.style.display = "block";
+
+        hasil.innerHTML = `
+            <div class="materi-box">
+                <h3>Hasil Permainan</h3>
+                <p>Jawaban benar: ${benar} dari 6 soal.</p>
+                <p>Nilai kamu: <strong>${nilai}</strong></p>
+                <p>
+                    ${benar === 6
+                        ? "Hebat! Semua jawaban kamu benar!"
+                        : benar >= 4
+                            ? "Bagus! Terus tingkatkan pemahamanmu!"
+                            : "Tetap semangat! Yuk, pelajari kembali materinya."}
+                </p>
+            </div>
+        `;
+    }
+
+
+    // PINDAH KE TOPIK BERIKUTNYA
+
+    function ulangiGame() {
+        if (topikGameAktif < dataGame.length - 1) {
+            topikGameAktif++;
+        } else {
+            topikGameAktif = 0;
+        }
+
+        tampilkanTopikGame();
+    }
+
+
+    // MENAMPILKAN TOPIK PERTAMA
+
+    tampilkanTopikGame();
+
+
+    </script>
+
+    </body>
+    </html>
